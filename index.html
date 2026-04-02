@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qalima</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+<meta name="description" content="Qalima: A simple and beautiful dhikr counter web app for Muslims. Tappable counter, dhikr list, notepad, and customizable colors.">
+<meta name="keywords" content="Dhikr, Tasbih, Dua, Islamic app, Prayer, Quran">
+<meta name="author" content="Your Name">
+</head>
+<body>
+
+  <!-- Header with Tasbih Logo -->
+  <header>
+    <div id="logo">
+      <div id="tasbih"></div>
+      <h1>Qalima</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- Counter Tab -->
+<section id="counter" class="tab-content">
+  <div id="selected-dhikr">Select a Dhikr from the list</div>
+
+  <!-- Tappable Counter Circle -->
+  <div id="counter-circle" onclick="increment()">
+    <span id="count">0</span>
+  </div>
+
+  <!-- Reset Button -->
+  <button id="reset-btn" onclick="reset()">Reset</button>
+</section>
+
+    <!-- Dhikr List Tab -->
+    <section id="list" class="tab-content">
+      <h2>Dhikr List</h2>
+      <ul>
+        <li onclick="selectDhikr('سبحان الله', 'Subhan Allah', 'Glory be to Allah')"><strong>سبحان الله</strong> – Glory be to Allah <em>(Subhan Allah)</em></li>
+        <li onclick="selectDhikr('الحمد لله', 'Alhamdulillah', 'All praise is due to Allah')"><strong>الحمد لله</strong> – All praise is due to Allah <em>(Alhamdulillah)</em></li>
+        <li onclick="selectDhikr('الله أكبر', 'Allahu Akbar', 'Allah is the Greatest')"><strong>الله أكبر</strong> – Allah is the Greatest <em>(Allahu Akbar)</em></li>
+        <li onclick="selectDhikr('لا إله إلا الله', 'La ilaha illallah', 'There is no god but Allah')"><strong>لا إله إلا الله</strong> – There is no god but Allah <em>(La ilaha illallah)</em></li>
+        <li onclick="selectDhikr('سبحان الله وبحمده', 'SubhanAllahi wa bihamdihi', 'Glory and praise be to Allah')"><strong>سبحان الله وبحمده</strong> – Glory and praise be to Allah <em>(SubhanAllahi wa bihamdihi)</em></li>
+        <li onclick="selectDhikr('أستغفر الله', 'Astaghfirullah', 'I seek forgiveness from Allah')"><strong>أستغفر الله</strong> – I seek forgiveness from Allah <em>(Astaghfirullah)</em></li>
+        <li onclick="selectDhikr('لا حول ولا قوة إلا بالله', 'La hawla wa la quwwata illa billah', 'There is no power nor strength except with Allah')"><strong>لا حول ولا قوة إلا بالله</strong> – There is no power nor strength except with Allah <em>(La hawla wa la quwwata illa billah)</em></li>
+        <li onclick="selectDhikr('اللهم صل على محمد', 'Allahumma salli ala Muhammad', 'O Allah, send blessings upon Muhammad')"><strong>اللهم صل على محمد</strong> – O Allah, send blessings upon Muhammad <em>(Allahumma salli ala Muhammad)</em></li>
+        <li onclick="selectDhikr('سبحان الله العظيم', 'Subhan Allah Al-‘Azim', 'Glory be to Allah the Great')"><strong>سبحان الله العظيم</strong> – Glory be to Allah the Great <em>(Subhan Allah Al-‘Azim)</em></li>
+        <li onclick="selectDhikr('سبحان الله والحمد لله والله أكبر', 'Subhan Allah walhamdulillah wallahu Akbar', 'Glory be to Allah, praise be to Allah, and Allah is the Greatest')"><strong>سبحان الله والحمد لله والله أكبر</strong> – Glory, praise, and Allah is the Greatest <em>(Subhan Allah walhamdulillah wallahu Akbar)</em></li>
+        <li onclick="selectDhikr('سبحان الله وبحمده سبحان الله العظيم', 'SubhanAllahi wa bihamdihi Subhan Allah Al-Azim', 'Glory be to Allah and praise Him, Glory be to Allah the Great')"><strong>سبحان الله وبحمده سبحان الله العظيم</strong> – Glory and praise be to Allah <em>(SubhanAllahi wa bihamdihi Subhan Allah Al-Azim)</em></li>
+        <li onclick="selectDhikr('اللهم اغفر لي', 'Allahumma ighfir li', 'O Allah, forgive me')"><strong>اللهم اغفر لي</strong> – O Allah, forgive me <em>(Allahumma ighfir li)</em></li>
+        <li onclick="selectDhikr('اللهم ارحمني', 'Allahumma irhamni', 'O Allah, have mercy on me')"><strong>اللهم ارحمني</strong> – O Allah, have mercy on me <em>(Allahumma irhamni)</em></li>
+        <li onclick="selectDhikr('اللهم ثبت قلبي', 'Allahumma thabbit qalbi', 'O Allah, make my heart steadfast')"><strong>اللهم ثبت قلبي</strong> – O Allah, make my heart steadfast <em>(Allahumma thabbit qalbi)</em></li>
+        <li onclick="selectDhikr('اللهم اهدني', 'Allahumma ihdini', 'O Allah, guide me')"><strong>اللهم اهدني</strong> – O Allah, guide me <em>(Allahumma ihdini)</em></li>
+        <li onclick="selectDhikr('اللهم اجعلني من عبادك الصالحين', 'Allahumma aj‘alni min ‘ibadika al-salihin', 'O Allah, make me among Your righteous servants')"><strong>اللهم اجعلني من عبادك الصالحين</strong> – O Allah, make me among Your righteous servants <em>(Allahumma aj‘alni min ‘ibadika al-salihin)</em></li>
+      </ul>
+    </section>
+
+    <!-- Notepad Tab -->
+    <section id="notepad" class="tab-content">
+      <h2>My Personal Duas</h2>
+      <textarea id="notepad-area" placeholder="Write your personal duas here..."></textarea>
+      <button onclick="saveNotepad()">Save</button>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="settings" class="tab-content">
+      <h2>Settings</h2>
+      <p>Here you can customize your Qalima app.</p>
+      <div id="color-picker">
+        <h3>Choose Counter Color:</h3>
+        <button onclick="changeColor('pink')">Baby Pink</button>
+        <button onclick="changeColor('black')">Black</button>
+        <button onclick="changeColor('white')">White</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tabs at Bottom -->
+  <nav id="tabs">
+    <button onclick="openTab('counter')">Dhikr Counter</button>
+    <button onclick="openTab('list')">Dua / Dhikr List</button>
+    <button onclick="openTab('notepad')">Notepad</button>
+    <button onclick="openTab('settings')">Settings</button>
+  </nav>
+
+</body>
+</html>

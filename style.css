@@ -1,0 +1,126 @@
+body {
+  font-family: "Times New Roman", Times, serif;
+  background-color: #1c1c2c;
+  color: #fff;
+  transition: background-color 0.5s, color 0.5s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header h1 {
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+}
+
+#logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#tasbih {
+  width: 50px;
+  height: 10px;
+  border-radius: 5px;
+  background: tan;
+  margin-bottom: 5px;
+}
+
+/* Tabs at bottom */
+nav#tabs {
+  display: flex;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #222;
+  padding: 10px 0;
+}
+
+nav#tabs button {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+nav#tabs button.active,
+nav#tabs button:hover {
+  background: #888;
+}
+
+/* Tab content */
+main {
+  width: 100%;
+  flex: 1;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tab-content {
+  display: none;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+#counter-circle {
+  width: 200px;               /* bigger circle */
+  height: 200px;              /* bigger circle */
+  border-radius: 50%;
+  margin: 40px auto;          /* centers horizontally with some space above */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;            /* bigger number */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.5s, transform 0.2s, color 0.5s;
+}
+
+#counter-circle:active {
+  transform: scale(1.1);       /* small bounce effect when tapped */
+}
+
+/* Dhikr List Container */
+#list ul {
+  max-height: 400px;       /* limits height */
+  overflow-y: auto;        /* adds scroll if too many items */
+  padding: 0 10px;
+  margin: 0 auto;          /* center horizontally */
+  width: 90%;              /* makes it fit nicely in center */
+  list-style: none;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 15px;
+}
+
+#list li {
+  background: rgba(255,255,255,0.1);
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#list li:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+#notepad textarea {
+  width: 110%;
+  height: 350px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 10px;
+  resize: none;
+}
